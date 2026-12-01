@@ -68,11 +68,11 @@ Backloggd has no export of its own, so a free, open-source browser extension add
 |---|---|
 | ![Up next: the top pick with reasons, and other good picks](docs/screenshots/upnext.png) | ![Year plan: a goal and weekly hours, with games laid out month by month and new releases starting the month they come out](docs/screenshots/plan.png) |
 
-| Year in review | Play log calendar |
-|---|---|
-| ![Year in review: totals, highlights and month by month](docs/screenshots/recap.png) | ![Play log calendar: covers on the days you played, tagged RETRO for retro handheld (Cocoon) and STEAM for Steam](docs/screenshots/calendar.png) |
+**Play log calendar**
 
-<sub>Screenshots from a real library.</sub>
+![Play log calendar: covers on the days you played, tagged RETRO for retro handheld (Cocoon) and STEAM for Steam](docs/screenshots/calendar.png)
+
+<sub>Screenshots from a real library, in Dark, in a browser set to a monospace font; the app uses your own browser's font.</sub>
 
 ## Getting started
 
