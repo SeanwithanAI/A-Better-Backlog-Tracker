@@ -26,8 +26,11 @@
 
 A Better Backlog Tracker keeps your game backlog, your play log and your reviews in one place. It helps you decide what to play next, plans a year of games around the time you actually have, and wraps each year up with a recap. It's all in one HTML file, with nothing to install and no sign-up.
 
+The design stays out of the way so your box art carries the color: clean, flat screens in Day or Dark, one accent color for what you can tap, and on phones an app-style tab bar at the bottom, right under your thumb.
+
 ## Features
 
+- **Made for your phone too.** On a phone, Library, Up next, Year plan, Find games, Play log and Sync sit in a tab bar at the bottom with icons; on a computer they're along the top. Choose **Day**, **Dark** or **Auto** (follows your device) in **Settings**. It uses your device's own fonts, so nothing loads from outside.
 - **Find games before you add them.** Search the free **RAWG** game database and see screenshots, player ratings, Metacritic score, genres, platforms, developer and a description first.
 - **Cover-art library.** Sharp box-art tiles (Steam box art when available) showing status, how excited you are (🔥 ✨ 🌙), the player rating, main-story time, hours played and a progress bar. Switch to detail cards any time. Filter by status or genre, and sort by rating, length, time played, release date, or excitement (most → least or least → most).
 - **Real box art.** With a free SteamGridDB key, the tracker fills in proper box art (not screenshots). It's automatic in PageVault or with a CORS proxy; opened on its own, use **Browse SteamGridDB** on a game and **Upload cover**. Steam games also get Steam's own cover art without any key. It only fills covers you haven't set yourself: paste a SteamGridDB link or upload your own and it's left alone; clear it and automatic art comes back.
