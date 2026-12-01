@@ -401,12 +401,143 @@ code{background:var(--panel2);padding:1px 5px;border-radius:5px;font-size:12.5px
 #lightbox .cnt{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));color:#ccc;font-size:13px}
 .spin{display:inline-block;width:16px;height:16px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px}
 @keyframes sp{to{transform:rotate(360deg)}}
+
+/* ================= Clean look (2026-11-30) =================
+   The box art carries the color; the interface stays quiet: flat surfaces, hairline borders,
+   one accent (the logo's violet) for actions and "you are here", the logo's green for progress.
+   Sentence-case labels, a firm type scale, device fonts only (private, works offline).
+   Phones get an app-style tab bar at the bottom. */
+:root{
+  --r:16px;
+  --bg:#f4f5f7;--panel:#ffffff;--panel2:#f0f1f4;--line:#e3e5ea;--text:#15171c;--text2:#3a3f4a;--muted:#646b78;--faint:#9097a3;
+  --accent:#5b3df5;--accent2:#4c2fe0;--good:#0e9f6e;--warn:#b45309;--bad:#d92d20;--blue:#2563eb;--star:#f5a524;
+  --tint:rgba(91,61,245,.09);--ontint:#3a22b8;--hdr:rgba(244,245,247,.86);--shead:rgba(255,255,255,.94);
+  --shadow:0 18px 50px rgba(18,22,33,.16);--cardshadow:rgba(18,22,33,.16);--ph1:#e8eaef;--ph2:#dcdfe6;--starempty:#d6d9e0;
+  --toast:#15171c;--toastink:#f4f5f7;--ovbg:rgba(255,255,255,.88);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1115;--panel:#16191f;--panel2:#1c2027;--line:#262a33;--text:#eceef2;--text2:#c9cdd5;--muted:#959cab;--faint:#6c7382;
+  --accent:#8f7cff;--accent2:#a798ff;--good:#34d399;--warn:#fbbf24;--bad:#f87171;--blue:#60a5fa;--star:#fbbf24;
+  --tint:rgba(143,124,255,.15);--ontint:#e4dfff;--hdr:rgba(15,17,21,.86);--shead:rgba(22,25,31,.94);
+  --shadow:0 18px 50px rgba(0,0,0,.5);--cardshadow:rgba(0,0,0,.45);--ph1:#20242c;--ph2:#181b21;--starempty:#343944;
+  --toast:#eceef2;--toastink:#15171c;--ovbg:rgba(15,17,21,.82);
+}}
+:root[data-theme="dark"]{
+  --bg:#0f1115;--panel:#16191f;--panel2:#1c2027;--line:#262a33;--text:#eceef2;--text2:#c9cdd5;--muted:#959cab;--faint:#6c7382;
+  --accent:#8f7cff;--accent2:#a798ff;--good:#34d399;--warn:#fbbf24;--bad:#f87171;--blue:#60a5fa;--star:#fbbf24;
+  --tint:rgba(143,124,255,.15);--ontint:#e4dfff;--hdr:rgba(15,17,21,.86);--shead:rgba(22,25,31,.94);
+  --shadow:0 18px 50px rgba(0,0,0,.5);--cardshadow:rgba(0,0,0,.45);--ph1:#20242c;--ph2:#181b21;--starempty:#343944;
+  --toast:#eceef2;--toastink:#15171c;--ovbg:rgba(15,17,21,.82);
+}
+html,body{font:15px/1.5 "Inter var","Inter",system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased}
+:where(.stat .v,.big4 b,.logitem .h,.plsum,.months em,.yearcount .v){font-variant-numeric:tabular-nums}
+h2{font-size:22px;font-weight:700;letter-spacing:-.015em;margin:6px 0 14px}
+h3{font-size:16px;font-weight:650;letter-spacing:-.01em;margin:22px 0 10px}
+a{color:var(--accent);text-underline-offset:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* header: compact, quiet */
+header{border-bottom:1px solid var(--line);padding-top:calc(12px + env(safe-area-inset-top))}
+.logo{width:40px;height:40px;border-radius:11px;box-shadow:none}
+.bname{font-size:16px;font-weight:700;letter-spacing:-.015em}
+.bsub{display:none}
+.bby{margin-top:3px}
+.ver{background:var(--tint);border-color:transparent;color:var(--accent2);font-weight:600}
+.schip{font-weight:600}
+.iconbtn{background:transparent;border-color:var(--line);border-radius:12px}
+.iconbtn:hover{background:var(--panel2);border-color:var(--line)}
+nav.tabs{gap:2px;margin-top:12px}
+nav.tabs button{display:flex;align-items:center;gap:7px;padding:10px 12px 12px;border-bottom-width:2px;font-weight:600;font-size:14px}
+nav.tabs button:hover{color:var(--text)}
+nav.tabs button.on{color:var(--text)}
+nav.tabs .ti{width:18px;height:18px;flex:none}
+nav.tabs button.on .ti{color:var(--accent)}
+
+/* surfaces: flat, hairline, one radius per level */
+.panel,.stat,.card,.hlc,.plg,.doom,.cday{box-shadow:none}
+.panel{padding:16px;border-radius:var(--r)}
+.stat{border-radius:14px;padding:12px 14px}
+.stat .v{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.stat .l{font-size:12.5px}
+.card{border-radius:14px}
+.card:hover{transform:none;border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.note{border-left:0;border:1px solid var(--line);background:var(--panel);border-radius:12px;color:var(--text2)}
+.note.warn{border-color:color-mix(in srgb,var(--warn) 45%,var(--line));background:color-mix(in srgb,var(--warn) 6%,var(--panel))}
+.nextbox,.banner,.hltbbox,.myrev,.yearcount{background:var(--panel);border:1px solid var(--line)}
+.nextbox{border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+.recap{background:var(--panel);border:1px solid var(--line)}
+.recap h1{font-weight:750;letter-spacing:-.025em}
+.big4 div{background:var(--panel2)}
+.fact{background:var(--panel2);border-radius:12px}
+.logitem,.rx,.pick{border-radius:12px}
+
+/* labels: sentence case, no tracking */
+label.f,.fact .l,.kicker,.month,.plmonth .mh,.hlc .k,.badge{text-transform:none;letter-spacing:0}
+label.f{font-size:13px;font-weight:600;color:var(--text2);margin:14px 0 6px}
+.fact .l{font-size:12px;font-weight:500}
+.kicker{font-size:13px;font-weight:650;color:var(--accent)}
+.month,.plmonth .mh{font-size:14px;font-weight:650;color:var(--text)}
+.hlc .k{font-size:12px;font-weight:650}
+.badge{font-weight:650;font-size:11.5px;border-radius:999px;padding:2px 8px}
+
+/* controls */
+input[type=text],input[type=number],input[type=date],input[type=password],input[type=search],select,textarea{background:var(--panel);border-radius:10px;padding:10px 12px}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--tint)}
+.btn{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 15px;font-weight:600;transition:background .12s,border-color .12s}
+.btn:hover{border-color:color-mix(in srgb,var(--text) 22%,var(--line));background:var(--panel2)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.pri:hover{background:var(--accent2);border-color:var(--accent2)}
+:root[data-theme="dark"] .btn.pri,:root:not([data-theme="light"]) .btn.pri{color:#fff}
+.btn.danger{color:var(--bad)}
+.chip,.seg button,.viewtog button{font-weight:600}
+.chip{background:var(--panel);padding:7px 13px}
+.chip.on,.seg button.on,.verdicts button.on,.hype button.on,.qtv button.on{background:var(--tint);border-color:color-mix(in srgb,var(--accent) 55%,transparent);color:var(--ontint)}
+.seg button,.verdicts button,.hype button,.qtv button{background:var(--panel)}
+.viewtog{border-radius:10px}
+.viewtog button{background:var(--panel)}
+.tag{background:var(--panel2);border-color:transparent;border-radius:999px;padding:2px 9px}
+
+/* box art: the color of the app */
+.art{border-radius:10px;border:0;box-shadow:0 1px 2px var(--cardshadow),0 6px 18px -6px var(--cardshadow)}
+.tile:hover .art{transform:translateY(-2px);border:0;box-shadow:0 2px 4px var(--cardshadow),0 14px 28px -8px var(--cardshadow)}
+.art .prog i,.bar i,.track i.done{background:var(--good)}
+.track i{background:var(--accent)}
+.months i{background:var(--accent)}
+.months div.top i{background:var(--good)}
+.tcap{margin-top:8px}
+.tcap .n{font-weight:600}
+.recrow .nm,.plg .nm,.tlrow .nm{font-weight:600}
+.plg{border-radius:14px}
+
+/* sheets and dialogs */
+.sheet{border-radius:0}
+@media(min-width:760px){.sheet{border-radius:20px;box-shadow:var(--shadow)}}
+.shead{border-bottom:1px solid var(--line)}
+.shead .t{font-weight:700;letter-spacing:-.01em}
+#ask .box{border-radius:18px}
+#toast{border-radius:12px;font-weight:500}
+
+/* phones: tab bar at the bottom, where your thumb is */
+@media (max-width:700px){
+  nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;max-width:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;
+    background:var(--hdr);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-top:1px solid var(--line);
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom));overflow:visible}
+  nav.tabs button{flex-direction:column;gap:3px;padding:6px 0 4px;border:0;font-size:10.5px;font-weight:600;line-height:1.15;color:var(--muted);border-radius:10px;min-width:0}
+  nav.tabs button span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+  nav.tabs .ti{width:44px;height:28px;padding:3px 10px;box-sizing:border-box;border-radius:999px}   /* same box on every tab, so labels line up */
+  nav.tabs button.on{color:var(--accent)}
+  nav.tabs button.on .ti{background:var(--tint)}
+  /* a blurred header would trap the fixed bar inside it, so on phones the header is solid */
+  header{padding-bottom:12px;background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
+  main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+  #toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+}
 </style>
 </head>
 <body>
 <div id="nojs">
   <h2>A Better Backlog Tracker</h2>
-  <p class="muted">by SeanwithanAI · 2026-11-29</p>
+  <p class="muted">by SeanwithanAI · 2026-11-30</p>
   <p style="margin:8px 0 0">This preview can’t run the app. Previews like the iPhone Files app show web pages without running them, so it stays blank here. To use it:</p>
   <p style="margin:8px 0 0"><b>Easiest, on any device:</b> use it online at <a href="https://seanwithanai.github.io/A-Better-Backlog-Tracker/">seanwithanai.github.io/A-Better-Backlog-Tracker</a>. Nothing to install, and your data stays in your browser on your device.</p>
   <p style="margin:8px 0 0"><b>On a computer:</b> double-click the file, or drag it onto Chrome, Edge, Firefox or Safari.</p>
@@ -430,12 +561,12 @@ code{background:var(--panel2);padding:1px 5px;border-radius:5px;font-size:12.5px
     </button>
   </div>
   <nav class="tabs" id="tabs">
-    <button data-v="library" class="on">Library</button>
-    <button data-v="next">Up next</button>
-    <button data-v="plan">Year plan</button>
-    <button data-v="discover">Find games</button>
-    <button data-v="log">Play log</button>
-    <button data-v="steam">Sync</button>
+    <button data-v="library" class="on"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="4" height="16" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><path d="m16.6 5.2 3.6-.9 3 15.3-3.6.9z" transform="translate(-1.5 0)"/></svg><span>Library</span></button>
+    <button data-v="next"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M10.2 8.6v6.8l5.4-3.4z"/></svg><span>Up next</span></button>
+    <button data-v="plan"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Year plan</span></button>
+    <button data-v="discover"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><span>Find games</span></button>
+    <button data-v="log"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Play log</span></button>
+    <button data-v="steam"><svg class="ti" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M20 20v-4h-4"/></svg><span>Sync</span></button>
   </nav>
 </header>
 
@@ -780,7 +911,7 @@ document.getElementById('main').classList.remove('hidden');
   document.addEventListener('focusin', e => { const t = e.target; if(t && t.matches && t.matches('input,select,textarea') && t.closest(SCROLLER)){ active = t; setTimeout(keep, 350); } });
   document.addEventListener('focusout', () => { active = null; });
 })();
-const APP_NAME = 'A Better Backlog Tracker', APP_VERSION = '2026-11-29', APP_BY = 'SeanwithanAI';   // bump the version with every update
+const APP_NAME = 'A Better Backlog Tracker', APP_VERSION = '2026-11-30', APP_BY = 'SeanwithanAI';   // bump the version with every update
 const FILE_BASE = APP_NAME.replace(/ /g, '-');   // A-Better-Backlog-Tracker
 const KEY = 'abbt-data-v1';
 const RAWG = 'https://api.rawg.io/api/';
