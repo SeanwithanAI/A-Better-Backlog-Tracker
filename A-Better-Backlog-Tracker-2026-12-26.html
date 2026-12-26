@@ -537,7 +537,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
 <body>
 <div id="nojs">
   <h2>A Better Backlog Tracker</h2>
-  <p class="muted">by SeanwithanAI · 2026-11-30</p>
+  <p class="muted">by SeanwithanAI · 2026-12-26</p>
   <p style="margin:8px 0 0">This preview can’t run the app. Previews like the iPhone Files app show web pages without running them, so it stays blank here. To use it:</p>
   <p style="margin:8px 0 0"><b>Easiest, on any device:</b> use it online at <a href="https://seanwithanai.github.io/A-Better-Backlog-Tracker/">seanwithanai.github.io/A-Better-Backlog-Tracker</a>. Nothing to install, and your data stays in your browser on your device.</p>
   <p style="margin:8px 0 0"><b>On a computer:</b> double-click the file, or drag it onto Chrome, Edge, Firefox or Safari.</p>
@@ -911,7 +911,7 @@ document.getElementById('main').classList.remove('hidden');
   document.addEventListener('focusin', e => { const t = e.target; if(t && t.matches && t.matches('input,select,textarea') && t.closest(SCROLLER)){ active = t; setTimeout(keep, 350); } });
   document.addEventListener('focusout', () => { active = null; });
 })();
-const APP_NAME = 'A Better Backlog Tracker', APP_VERSION = '2026-11-30', APP_BY = 'SeanwithanAI';   // bump the version with every update
+const APP_NAME = 'A Better Backlog Tracker', APP_VERSION = '2026-12-26', APP_BY = 'SeanwithanAI';   // bump the version with every update
 const FILE_BASE = APP_NAME.replace(/ /g, '-');   // A-Better-Backlog-Tracker
 const KEY = 'abbt-data-v1';
 const RAWG = 'https://api.rawg.io/api/';
@@ -1400,12 +1400,14 @@ function renderLibrary(){
   $('#statusChips').innerHTML = [['all','All'], ...STATUSES].map(([k,n]) => `<button class="chip ${libStatus===k?'on':''}" data-s="${k}">${n}<b>${counts[k]}</b></button>`).join('');
   $('#recapBanner').innerHTML = recapBanner();
   const back = S.games.filter(g=>g.status==='backlog'), withT = back.filter(g=>g.hltbMain);
+  const hot = back.filter(g=>g.hype==='high').map(hoursLeft), hotEst = hot.filter(x=>x.est).length;
   const yr = new Date().getFullYear() + '';
   const doneYr = S.games.filter(g=>g.status==='completed' && (g.finishedAt||'').startsWith(yr)).length;
   const totalPlayed = S.games.reduce((a,g)=>a+played(g),0);
   $('#libSummary').innerHTML = `
     <div class="stat"><div class="v">${back.length}</div><div class="l">games in backlog</div></div>
     <div class="stat"><div class="v">${fmtH(withT.reduce((a,g)=>a+(+g.hltbMain),0))}</div><div class="l">backlog main stories${back.length>withT.length?` · ${back.length-withT.length} without a time`:''}</div></div>
+    ${hot.length ? `<div class="stat" id="hotStat"><div class="v">${hotEst?'≈ ':''}${fmtH(hot.reduce((a,x)=>a+x.h,0))}</div><div class="l">🔥 to beat ${hot.length} can't-wait game${hot.length===1?'':'s'}${hotEst?` · ${hotEst} estimated`:''}</div></div>` : ''}
     <div class="stat"><div class="v">${doneYr}</div><div class="l">completed in ${yr}</div></div>
     <div class="stat"><div class="v">${fmtH(totalPlayed)}</div><div class="l">total played</div></div>`;
   const genres = [...new Set(S.games.flatMap(g=>g.genres))].sort();

@@ -6,7 +6,7 @@
 
 **Game Backlog & Play Log: what to play next, how long it takes, and your year in games**
 
-![Version](https://img.shields.io/badge/version-2026--11--30-7C3AED)
+![Version](https://img.shields.io/badge/version-2026--12--26-7C3AED)
 ![Single file](https://img.shields.io/badge/single%20file-HTML-5B21B6)
 ![No account needed](https://img.shields.io/badge/no%20sign--up-required-334155)
 ![PageVault ready](https://img.shields.io/badge/PageVault-ready-2563eb)
@@ -36,7 +36,7 @@ The design stays out of the way so your box art carries the color: clean, flat s
 - **Real box art.** With a free SteamGridDB key, the tracker fills in proper box art (not screenshots). It's automatic in PageVault or with a CORS proxy; opened on its own, use **Browse SteamGridDB** on a game and **Upload cover**. Steam games also get Steam's own cover art without any key. It only fills covers you haven't set yourself: paste a SteamGridDB link or upload your own and it's left alone; clear it and automatic art comes back.
 - **Upload your own pictures.** Add your own cover (portrait 600 × 900, 2:3) and screenshots (landscape 1920 × 1080, 16:9) to any game. In PageVault they're saved on your server.
 - **HowLongToBeat times.** Every game links to HowLongToBeat and keeps its main-story hours. Estimated times are marked **≈** until you confirm them.
-- **How excited are you?** *🔥 Can't wait*, *✨ Interested* or *🌙 Someday*, each explained, so the backlog sorts itself.
+- **How excited are you?** *🔥 Can't wait*, *✨ Interested* or *🌙 Someday*, each explained, so the backlog sorts itself. The Library shows how many hours it would take to beat all your can't-wait games.
 - **Up next.** One clear pick for what to play next, plus backups, each with the reasons (*"Heavy on story, like Disco Elysium, which you enjoyed"*). Choose how long a game you want, from short to 30 h+. Once you've rated 12 games, picks **tune themselves to how you rate**: the app tests how much to trust a game's tags versus what players rate it against your own ratings, and uses the mix that gets the most of them right. A **Wildcard** suggests a game players love that's outside your usual tags but has nothing in common with games you didn't like. **Not for me…** lets you say why you're passing: not right now (hidden for two weeks), not into this kind of game (picks learn from it), or just not this one. **Copy my taste** puts your ratings, reviews and backlog into text you can paste into an AI chat for a second opinion; the app never sends it anywhere.
 - **It learns what you like.** After you finish a game, *How was it?* asks how you felt (😍 🙂 😐 👎), what worked (story, combat, music, challenge…), what didn't, and whether you want more like it. Every review changes the picks and the **Your taste so far** summary.
 - **Other players' opinions.** RAWG player ratings (Exceptional → Skip), the critic score, recent posts from the game's subreddit, and links to Steam, Metacritic, RAWG and Backloggd reviews.
@@ -153,7 +153,7 @@ Backups include your uploaded pictures and your API keys. With uploaded pictures
 
 ## Versioning
 
-Only the newest release is kept in the repo: `A-Better-Backlog-Tracker-2026-11-30.html`. Each new release replaces it, and `docs/index.html` (what the web link opens) is updated to match. Your data isn't stored in the file, so moving to a new release keeps it (if you use the downloaded file, open the new one the same way as before, in the same browser, and download a backup first to be safe).
+Only the newest release is kept in the repo: `A-Better-Backlog-Tracker-2026-12-26.html`. Each new release replaces it, and `docs/index.html` (what the web link opens) is updated to match. Your data isn't stored in the file, so moving to a new release keeps it (if you use the downloaded file, open the new one the same way as before, in the same browser, and download a backup first to be safe).
 
 Releases are named with their date. The first release of a day is just the date; later releases that same day add `mk1`, `mk2`, `mk3`… (the count starts over each day). The version is also shown inside the app.
 
@@ -163,6 +163,7 @@ Every release so far, newest first. Older releases are listed for reference; onl
 
 | Version | Notes |
 |---|---|
+| **2026-12-26** | **Hours to beat your can't-wait games.** The Library now shows the total time left to beat every 🔥 can't-wait game in your backlog, like "340 h to beat 12 can't-wait games". Hours you've already played are taken off. Games without a confirmed main story time are estimated, and the total is marked ≈ with how many. |
 | **2026-11-30** | **A cleaner look.** Quieter, flatter design so your box art carries the color: hairline borders instead of shadows and gradient panels, one accent color for actions and the tab you're on, green for progress, sentence-case labels and a firmer type scale. On phones, the tabs move to an app-style bar at the bottom with icons, so all six (including Play log and Sync, which used to sit off the edge of the screen) are always in reach. Still uses your device's own fonts, so nothing loads from outside and it works offline. Every feature works as before. |
 | **2026-11-29** | **Smarter picks.** Up next now tunes itself to how you rate once you've rated 12 games: each rated game is hidden in turn and predicted from the rest, and the balance between a game's tags and its player rating that ranks the most of them correctly is used (it only changes when that's clearly better, and Up next shows how much it improved). A new **Wildcard** pick suggests a highly rated game outside your usual tags, skipping anything that shares traits with games you didn't like. **Not now** became **Not for me…** with three choices: not right now (hidden two weeks), not into this kind of game (stops suggesting it and teaches picks to suggest fewer like it), or just not this one; those games are left out of the Year plan too, and **See them** brings any back. **Copy my taste** builds a text summary of your ratings, reviews and backlog, including what decides your ratings according to your reviews, to paste into an AI chat. |
 | **2026-11-25** | **Backup reminders on phones.** The 7-day backup reminder is now checked again whenever the app comes back on screen, and every hour while it stays open. A tracker added to a phone's Home Screen is usually resumed instead of reloaded, so before this the reminder could be missed for weeks. |
