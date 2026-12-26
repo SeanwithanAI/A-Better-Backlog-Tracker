@@ -18,7 +18,7 @@
 
 </div>
 
-![Library: cover-art tiles with status, excitement, player rating and main-story time](docs/screenshots/library.png)
+![Library with made-up games: hours to beat your can't-wait games, and cover-art tiles with status, excitement, player rating and main-story time](docs/screenshots/library.png)
 
 ---
 
