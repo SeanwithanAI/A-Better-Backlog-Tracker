@@ -6,7 +6,7 @@
 
 **Game Backlog & Play Log: what to play next, how long it takes, and your year in games**
 
-![Version](https://img.shields.io/badge/version-2026--12--26-7C3AED)
+![Version](https://img.shields.io/badge/version-2026--12--26%20mk1-7C3AED)
 ![Single file](https://img.shields.io/badge/single%20file-HTML-5B21B6)
 ![No account needed](https://img.shields.io/badge/no%20sign--up-required-334155)
 ![PageVault ready](https://img.shields.io/badge/PageVault-ready-2563eb)
@@ -48,6 +48,7 @@ The design stays out of the way so your box art carries the color: clean, flat s
 - **Retro handheld playtime (optional).** Cocoon's backups include every play session. Make a backup in Cocoon and import it in the **Sync** tab. Only new sessions are added, so importing the same backup again is safe.
 - **Steam playtime (optional).** Add your Steam Web API key and SteamID64. In PageVault, your playtime syncs automatically every time you open the tracker (at most every 30 minutes): new hours go into your play log, and games you've started move to Playing. Opened on its own, add a CORS proxy and it syncs automatically the same way, or use **Sync now** with the two-step copy-and-paste.
 - **Day or Dark.** Choose Day, Dark or Auto (follows your device) in Settings.
+- **Ask AI about your data.** Tap **Ask AI**, pick an example question or write your own (like "I have about 6 hours this weekend, what should I play?"), and copy it with a short summary to paste into any AI chat. Your Steam ID, keys and notes stay out, and so do your written reviews unless you tick them. You see the exact text first, and the app never sends it anywhere.
 - **Backup and restore,** with a reminder when you haven't backed up in a week (outside PageVault). With uploaded pictures the backup is a .zip that includes them, and even a library of hundreds of games with custom covers backs up in seconds, including on phones.
 - **Download app + data.** In **Settings**, one click downloads a .zip with this version of the app, a backup of your data, and a short note on how to restore it. Open the HTML anywhere and restore the backup to pick up where you left off. In PageVault it's the exact file that's installed.
 
@@ -153,7 +154,7 @@ Backups include your uploaded pictures and your API keys. With uploaded pictures
 
 ## Versioning
 
-Only the newest release is kept in the repo: `A-Better-Backlog-Tracker-2026-12-26.html`. Each new release replaces it, and `docs/index.html` (what the web link opens) is updated to match. Your data isn't stored in the file, so moving to a new release keeps it (if you use the downloaded file, open the new one the same way as before, in the same browser, and download a backup first to be safe).
+Only the newest release is kept in the repo: `A-Better-Backlog-Tracker-2026-12-26-mk1.html`. Each new release replaces it, and `docs/index.html` (what the web link opens) is updated to match. Your data isn't stored in the file, so moving to a new release keeps it (if you use the downloaded file, open the new one the same way as before, in the same browser, and download a backup first to be safe).
 
 Releases are named with their date. The first release of a day is just the date; later releases that same day add `mk1`, `mk2`, `mk3`… (the count starts over each day). The version is also shown inside the app.
 
@@ -163,6 +164,7 @@ Every release so far, newest first. Older releases are listed for reference; onl
 
 | Version | Notes |
 |---|---|
+| **2026-12-26 mk1** | **Ask AI about your data.** A new **Ask AI** button turns a question and a short summary of your data into text for any AI chat, with example questions to start from. Your Steam ID, keys and notes stay out, and so do your written reviews unless you tick them. You choose what to share and see the exact text before you copy it. |
 | **2026-12-26** | **Hours to beat your can't-wait games.** The Library now shows the total time left to beat every 🔥 can't-wait game in your backlog, like "340 h to beat 12 can't-wait games". Hours you've already played are taken off. Games without a confirmed main story time are estimated, and the total is marked ≈ with how many. |
 | **2026-11-30** | **A cleaner look.** Quieter, flatter design so your box art carries the color: hairline borders instead of shadows and gradient panels, one accent color for actions and the tab you're on, green for progress, sentence-case labels and a firmer type scale. On phones, the tabs move to an app-style bar at the bottom with icons, so all six (including Play log and Sync, which used to sit off the edge of the screen) are always in reach. Still uses your device's own fonts, so nothing loads from outside and it works offline. Every feature works as before. |
 | **2026-11-29** | **Smarter picks.** Up next now tunes itself to how you rate once you've rated 12 games: each rated game is hidden in turn and predicted from the rest, and the balance between a game's tags and its player rating that ranks the most of them correctly is used (it only changes when that's clearly better, and Up next shows how much it improved). A new **Wildcard** pick suggests a highly rated game outside your usual tags, skipping anything that shares traits with games you didn't like. **Not now** became **Not for me…** with three choices: not right now (hidden two weeks), not into this kind of game (stops suggesting it and teaches picks to suggest fewer like it), or just not this one; those games are left out of the Year plan too, and **See them** brings any back. **Copy my taste** builds a text summary of your ratings, reviews and backlog, including what decides your ratings according to your reviews, to paste into an AI chat. |

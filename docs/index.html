@@ -532,12 +532,73 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
   main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   #toast{bottom:calc(84px + env(safe-area-inset-bottom))}
 }
+
+.aqbtn,#askAi{--aqcard:var(--panel);--aqink:var(--text);--aqmut:var(--muted);--aqline:var(--line);--aqsoft:var(--panel2);--aqacc:var(--accent2);--aqon:var(--panel);--aqbad:var(--bad)}
+/* ==== ASK AI: start ==== */
+.aqbtn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:1px solid var(--aqline);border-radius:10px;background:var(--aqcard);color:var(--aqacc);font:inherit;font-size:14px;font-weight:650;line-height:1;white-space:nowrap;cursor:pointer;flex:none}
+.aqbtn svg{width:16px;height:16px;flex:none}
+.aqbtn:hover{border-color:var(--aqacc)}
+.aqbtn:focus-visible,#askAi :focus-visible{outline:2px solid var(--aqacc);outline-offset:2px}
+html.aqlock{overflow:hidden}
+#askAi{box-sizing:border-box;width:min(680px,100vw - 24px);max-width:none;max-height:min(880px,100vh - 32px);max-height:min(880px,100dvh - 32px);margin:auto;padding:0;border:1px solid var(--aqline);border-radius:16px;background:var(--aqcard);color:var(--aqink);font-size:15px;line-height:1.45;text-align:left;overflow:hidden}
+#askAi[open]{display:flex;flex-direction:column}
+#askAi::backdrop{background:rgba(10,14,20,.55)}
+#askAi *{box-sizing:border-box}
+#askAi [hidden]{display:none!important}
+#askAi .aqh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 12px 12px 20px;border-bottom:1px solid var(--aqline)}
+#askAi h2{margin:0;font-size:18px;line-height:1.3;font-weight:700;color:var(--aqink);letter-spacing:0;text-transform:none}
+#askAi .aqx{width:40px;height:40px;border:0;border-radius:10px;background:none;color:var(--aqmut);font:inherit;font-size:17px;cursor:pointer}
+#askAi .aqb{padding:14px 20px 20px;overflow-y:auto;overscroll-behavior:contain;flex:1 1 auto;min-height:0}
+#askAi p{margin:0}
+#askAi .aqp{color:var(--aqmut)}
+#askAi .aqp b{color:var(--aqink)}
+#askAi .aql{display:block;margin:16px 0 6px;padding:0;font-size:14px;font-weight:650;color:var(--aqink);letter-spacing:0;text-transform:none}
+#askAi .aqe{display:flex;flex-direction:column;border:1px solid var(--aqline);border-radius:12px;overflow:hidden}
+#askAi .aqe button{display:block;width:100%;min-height:44px;margin:0;padding:10px 14px;border:0;border-bottom:1px solid var(--aqline);border-radius:0;background:none;color:var(--aqink);font:inherit;font-weight:400;text-align:left;white-space:normal;cursor:pointer}
+#askAi .aqe button:last-child{border-bottom:0}
+#askAi .aqe button:hover{background:var(--aqsoft)}
+#askAi .aqe button:focus-visible{outline-offset:-2px}
+#askAi .aqe button[aria-pressed="true"]{background:var(--aqsoft);color:var(--aqacc);font-weight:650}
+#askAi textarea,#askAi input[type=text]{display:block;width:100%;margin:0;padding:10px 12px;border:1px solid var(--aqline);border-radius:10px;background:var(--aqsoft);color:var(--aqink);font:inherit;font-size:16px;line-height:1.45;resize:vertical;box-shadow:none}
+#askAi textarea::placeholder,#askAi input::placeholder{color:var(--aqmut);opacity:1}
+#askAi #aqOut{font-size:13px;line-height:1.5}
+#askAi .aqr{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+#askAi .aqm{margin-top:8px;font-size:13px;color:var(--aqmut)}
+#askAi .aqn{margin-top:8px;font-size:14px;color:var(--aqacc);font-weight:600}
+#askAi .aqd{margin:16px 0 0;padding:0;border:1px solid var(--aqline);border-radius:12px;background:none}
+#askAi .aqd summary{padding:12px 14px;min-height:44px;cursor:pointer;color:var(--aqink);font-size:15px;font-weight:400}
+#askAi .aqd>*:not(summary){margin-left:14px;margin-right:14px}
+#askAi .aqd>textarea,#askAi .aqd>input[type=text]{width:calc(100% - 28px)}
+#askAi .aqd>*:last-child{margin-bottom:14px}
+#askAi .aqs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:2px 16px}
+#askAi .aqt{margin-top:8px;padding-top:8px;border-top:1px solid var(--aqline)}
+#askAi .aqs label{display:flex;align-items:flex-start;gap:10px;min-height:40px;margin:0;padding:8px 0;font-size:15px;font-weight:400;color:var(--aqink);letter-spacing:0;text-transform:none;cursor:pointer}
+#askAi .aqs input{flex:none;width:18px;height:18px;margin:2px 0 0;padding:0;accent-color:var(--aqacc)}
+#askAi .aqs small{display:block;font-size:13px;color:var(--aqmut)}
+#askAi .aqdec{margin-top:10px;padding:12px;border-radius:10px;background:var(--aqsoft);white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
+#askAi .aqf{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 20px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--aqline)}
+#askAi #aqSay{flex:1 0 100%;font-size:14px;font-weight:600;color:var(--aqacc)}
+#askAi #aqSay:empty{display:none}
+#askAi #aqSay.bad{color:var(--aqbad)}
+#askAi .aqc{min-height:44px;padding:0 26px;border:0;border-radius:10px;background:var(--aqacc);color:var(--aqon);font:inherit;font-size:16px;font-weight:650;cursor:pointer}
+#askAi .aqo{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;font-size:14px;color:var(--aqmut)}
+#askAi .aqo a{display:inline-flex;align-items:center;min-height:40px;color:var(--aqacc);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:560px){
+  #askAi{width:100vw;height:100vh;height:100dvh;max-height:none;border:0;border-radius:0}
+  #askAi .aqh{padding-left:16px}
+  #askAi .aqb{padding:12px 16px 18px}
+  #askAi .aqf{padding-left:16px;padding-right:16px}
+  #askAi .aqc{flex:1 0 100%}
+}
+@media(max-width:600px){.hrow{gap:8px}.hrow .bname{font-size:15px;line-height:1.2;white-space:normal}.hrow .aqbtn{width:40px;min-height:40px;padding:0;justify-content:center;font-size:0;gap:0}.hrow .aqbtn svg{width:20px;height:20px}}
+@media print{.aqbtn{display:none}}
+/* ==== ASK AI: end ==== */
 </style>
 </head>
 <body>
 <div id="nojs">
   <h2>A Better Backlog Tracker</h2>
-  <p class="muted">by SeanwithanAI · 2026-12-26</p>
+  <p class="muted">by SeanwithanAI · 2026-12-26 mk1</p>
   <p style="margin:8px 0 0">This preview can’t run the app. Previews like the iPhone Files app show web pages without running them, so it stays blank here. To use it:</p>
   <p style="margin:8px 0 0"><b>Easiest, on any device:</b> use it online at <a href="https://seanwithanai.github.io/A-Better-Backlog-Tracker/">seanwithanai.github.io/A-Better-Backlog-Tracker</a>. Nothing to install, and your data stays in your browser on your device.</p>
   <p style="margin:8px 0 0"><b>On a computer:</b> double-click the file, or drag it onto Chrome, Edge, Firefox or Safari.</p>
@@ -556,6 +617,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
         <div class="bby"><em>by SeanwithanAI</em><span class="ver" id="appVer"></span><span id="storeChip"></span></div>
       </div>
     </div>
+    <button type="button" class="aqbtn" data-askai aria-haspopup="dialog" aria-label="Ask AI" title="Ask AI about your data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/><path d="M9.8 10a2.3 2.3 0 1 1 3.2 2.1c-.6.3-1 .7-1 1.4M12 16.2h.01"/></svg>Ask AI</button>
     <button class="iconbtn" id="settingsBtn" title="Settings &amp; backup" aria-label="Settings">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
     </button>
@@ -911,7 +973,7 @@ document.getElementById('main').classList.remove('hidden');
   document.addEventListener('focusin', e => { const t = e.target; if(t && t.matches && t.matches('input,select,textarea') && t.closest(SCROLLER)){ active = t; setTimeout(keep, 350); } });
   document.addEventListener('focusout', () => { active = null; });
 })();
-const APP_NAME = 'A Better Backlog Tracker', APP_VERSION = '2026-12-26', APP_BY = 'SeanwithanAI';   // bump the version with every update
+const APP_NAME = 'A Better Backlog Tracker', APP_VERSION = '2026-12-26 mk1', APP_BY = 'SeanwithanAI';   // bump the version with every update
 const FILE_BASE = APP_NAME.replace(/ /g, '-');   // A-Better-Backlog-Tracker
 const KEY = 'abbt-data-v1';
 const RAWG = 'https://api.rawg.io/api/';
@@ -3268,6 +3330,224 @@ applyTheme();
   steamAutoSync();
   setTimeout(() => tuneMix().catch(() => {}), 2500);   // tune picks to your ratings in the background, if they changed
 })();
+function askAdapter(){
+  const HY = {high:'can\'t wait', mid:'interested', low:'someday'}, VN = {loved:'loved it', liked:'liked it', ok:'it was ok', disliked:'disliked it'};
+  const nm = (c, g) => c.clean(g.name), hrs = g => { const h = hoursLeft(g); return `${h.est ? 'about ' : ''}${fmtH(h.h)} left`; };
+  const rated = () => S.games.filter(g => (g.review && g.review.verdict) || g.myRating).sort((a, b) => (sentiment(b) || 0) - (sentiment(a) || 0));
+  return {
+    app: APP_NAME, key: 'abbt',
+    never: 'your Steam ID, any keys, your notes, screenshots, play dates, and your written reviews unless you tick them.',
+    rules: ['Only suggest games from my backlog unless I ask for new ones. Use the exact game names.', 'Don\'t spoil any story.', 'For each suggestion, say in one line why it fits my ratings and the time I have.'],
+    sections: [
+      {id:'backlog', label:'My backlog', on:true, title:'My backlog (the app\'s best picks for me first)', lines: c => { const l = recommend('any').list, top = l.slice(0, 80); return top.map(x => `- ${nm(c, x.g)}: ${hrs(x.g)}${HY[x.g.hype] ? ', ' + HY[x.g.hype] : ''}${(x.g.genres || []).length ? ', ' + x.g.genres.slice(0, 3).join('/') : ''}`).concat(l.length > top.length ? [`- and ${l.length - top.length} more`] : []); }},
+      {id:'playing', label:'Playing now and on hold', on:true, lines: c => S.games.filter(g => g.status === 'playing' || g.status === 'hold').map(g => `- ${nm(c, g)}: ${g.status === 'playing' ? 'playing' : 'on hold'}, ${fmtH(Math.round(played(g) * 10) / 10)} played, ${hrs(g)}`)},
+      {id:'ratings', label:'My ratings', on:true, title:'Games I\'ve rated, best first', lines: c => rated().slice(0, 60).map(g => { const r = g.review || {}; return `- ${nm(c, g)}: ${[g.myRating ? g.myRating + ' of 5 stars' : '', VN[r.verdict], r.more === true ? 'want more like it' : r.more === false ? 'don\'t want more like it' : ''].filter(Boolean).join(', ')}${(r.liked || []).length ? '; liked ' + r.liked.join(', ') : ''}${(r.disliked || []).length ? '; disliked ' + r.disliked.join(', ') : ''}`; })},
+      {id:'pace', label:'Time and pace', on:true, lines: () => { if (!S.games.length) return []; const D = backlogDoom(), y = thisYear(), P = planOf(y), done = S.games.filter(g => g.status === 'completed' && (g.finishedAt || '').startsWith(String(y))).length;
+        return [`I play about ${Math.round(D.rate * 10) / 10} hours a week${D.src === 'log' ? ' (from my play log)' : ' (my plan)'}.`, `${D.n} games left, about ${Math.round(D.hrs)} hours.` + (D.when ? ` At this pace, I'd finish them all around ${D.when.getFullYear()}.` : ''), `Finished in ${y}: ${done}. My goal for the year: ${P.goal}.`]; }},
+      {id:'reviews', label:'My written reviews', hint:'Your own words, so check them first', lines: c => rated().filter(g => g.review && g.review.text).slice(0, 25).map(g => `- ${nm(c, g)}: "${c.clean(g.review.text).slice(0, 300)}"`)},
+      {id:'dropped', label:'Dropped and not for me', lines: c => S.games.filter(g => g.status === 'dropped' || g.nfm).map(g => `- ${nm(c, g)}: ${g.nfm ? 'said it\'s not for me' : 'dropped'}`)}
+    ],
+    examples: () => [
+      {q:'I have about 6 hours this weekend. What should I play from my backlog?', use:['backlog', 'playing', 'ratings', 'pace']},
+      {q:'Based on my ratings, which backlog games will I probably love, and which should I skip?', use:['backlog', 'ratings', 'dropped']},
+      {q:'What order should I play my backlog in to finish the most games this year?', use:['backlog', 'playing', 'pace']},
+      {q:'Should I finish what I\'m playing now or start something new?', use:['playing', 'backlog', 'ratings', 'pace']},
+      {q:'What do my ratings say about my taste, and what new games might I like?', use:['ratings', 'dropped']}
+    ]
+  };
+}
+/* ==== ASK AI: start ====
+   A question about your data, plus a short private summary, as text to paste into any AI chat.
+   The app never sends it. The summary is built from a fixed list of fields (never the raw data or a backup), so
+   anything not listed here stays out. Names are swapped for codes like "Bill A"; the key stays in this browser. */
+const AskAI = (() => {
+  const A = askAdapter(), LS = A.key + '-askai';
+  const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const reE = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const store = (() => { try { return Object.assign({words:'', key:[]}, JSON.parse(localStorage.getItem(LS) || '{}')); } catch(e) { return {words:'', key:[]}; } })();
+  const keep = () => { try { localStorage.setItem(LS, JSON.stringify(store)); } catch(e) {} };
+  const letters = n => { let s = ''; n++; while (n > 0) { n--; s = String.fromCharCode(65 + n % 26) + s; n = Math.floor(n / 26); } return s; };
+
+  /* ---- hiding details ---- */
+  const PATTERNS = [
+    [/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[email]'],
+    [/\b(?:https?:\/\/|www\.)\S+/gi, '[link]'],
+    [/\b\d{3}-\d{2}-\d{4}\b/g, '[ID number]'],
+    [/(?:\+?1[-. ]?)?(?:\(\d{3}\) ?|\b\d{3}[-. ])\d{3}[-. ]\d{4}\b/g, '[phone]'],
+    [/\b\d{1,6} (?:[NSEW]\.? )?(?:[A-Z][\w'’]* ){1,3}(?:Street|St|Avenue|Ave|Road|Rd|Drive|Dr|Lane|Ln|Court|Ct|Boulevard|Blvd|Way|Circle|Cir|Place|Pl|Trail|Trl|Highway|Hwy|Parkway|Pkwy)\b\.?/g, '[address]'],
+    [/\b(?=[A-HJ-NPR-Z0-9]*\d)(?=[A-HJ-NPR-Z0-9]*[A-HJ-NPR-Z])[A-HJ-NPR-Z0-9]{17}\b/g, '[ID number]'],
+    [/\b\d(?:[ -]?\d){8,18}\b/g, m => /^(19|20)\d\d-\d\d-\d\d/.test(m) ? m : '[number]']
+  ];
+  const wordRe = w => new RegExp('(?<![\\p{L}\\p{N}])' + reE(w) + '(?![\\p{L}\\p{N}])', 'giu');
+  const hideWords = () => store.words.split(/[,\n]/).map(w => w.trim()).filter(w => w.length > 1).sort((a, b) => b.length - a.length);
+  function clean(s){
+    let t = String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+    for (const w of hideWords()) t = t.replace(wordRe(w), '[hidden]');
+    for (const [re, to] of PATTERNS) t = t.replace(re, to);
+    return t;
+  }
+  // everyday words that say nothing about who you are; a label made only of these is kept as it is
+  const PLAIN = new Set(('a an and the of for to in on at my our other misc general new old big small extra total home house household apartment rent mortgage hoa property tax taxes insurance car cars auto vehicle truck gas fuel parking repair repairs maintenance upkeep service '
+    + 'registration loan loans payment payments debt credit card cards interest fee fees bank banking checking savings saving emergency fund funds cash investing investments investment brokerage retirement ira roth hsa 401k pension bill bills utility utilities electric electricity power water sewer trash garbage '
+    + 'internet phone phones cell mobile wifi cable streaming subscription subscriptions grocery groceries food dining restaurant restaurants eating out takeout coffee snacks lunch dinner breakfast meals meal prep alcohol fun entertainment hobby hobbies game games gaming music movies books '
+    + 'travel vacation vacations trip trips flights hotel shopping clothes clothing gifts gift holiday holidays christmas birthday charity donations giving health healthcare medical medicine doctor dentist dental vision pharmacy prescriptions gym fitness exercise workout workouts run running walk walking lift lifting yoga '
+    + 'personal care beauty haircut kids child children childcare daycare school tuition education student study learning practice language reading pet pets vet dog cat income paycheck salary wages pay bonus refund side job work office commute transport transportation transit furniture appliances electronics '
+    + 'garden yard lawn supplies cleaning clean chore chores laundry dishes routine sleep free time wake up break wind down errands errand tidy shower nap hobby easy long short pace session practise stretch stretching bed morning evening afternoon weekend weekday friends family social date night life everyday spending needs wants uncategorized annual monthly weekly yearly quarterly plan planned main joint shared').split(' '));
+  const plain = s => { const w = String(s || '').toLowerCase().replace(/[^\p{L}\p{N} ]+/gu, ' ').trim().split(/\s+/); return !!w[0] && w.every(x => PLAIN.has(x)); };
+
+  /* ---- one summary being built ---- */
+  function context(opt){
+    const key = [], seen = new Map(), count = {};
+    const c = {
+      hide: opt.hide, round: opt.round, clean, plain, sections: opt.sections,
+      // a name as it should appear in the text: itself when it's an everyday label, otherwise a code
+      name(kind, real, id){
+        const r = String(real == null ? '' : real).trim();
+        if (!opt.hide) return clean(r) || kind;
+        const k = kind + '|' + (id || r.toLowerCase());
+        if (seen.has(k)) return seen.get(k);
+        let out = r;
+        if (!r || !plain(r)) { count[kind] = count[kind] || 0; out = kind + ' ' + letters(count[kind]++); if (r) key.push([out, r]); }
+        seen.set(k, out); return out;
+      },
+      // amounts in dollars; rounded to the nearest `step` when rounding is on
+      usd(v, step = 10){
+        v = +v || 0; const q = opt.round ? Math.round(v / step) * step : Math.round(v);
+        return (q < 0 ? '-' : '') + '$' + Math.abs(q).toLocaleString('en-US');
+      },
+      swap(text){       // your own names inside a question become the same codes
+        let t = text;
+        if (opt.hide) for (const [code, real] of key.slice().sort((a, b) => b[1].length - a[1].length)) if (real.length > 2) t = t.replace(wordRe(real), () => code);
+        return clean(t);
+      },
+      key
+    };
+    return c;
+  }
+  function build(q, opt){
+    const c = context(opt), out = [], on = [];
+    if (A.names) A.names(c);
+    for (const s of A.sections) {
+      if (!opt.sections.has(s.id)) continue;
+      let l = []; try { l = (s.lines(c) || []).filter(x => x != null && x !== ''); } catch(e) { console.error('Ask AI: ' + s.id, e); l = []; }
+      if (l.length) { on.push(s.id); out.push('', '## ' + (s.title || s.label), ...l); }
+    }
+    const now = new Date(), asked = q.trim(), question = c.swap(asked);
+    const text = [
+      'MY QUESTION', question || '(type your question here)', '',
+      'HOW TO ANSWER',
+      '- Start with a direct answer in one or two sentences, then the reasons, then what to do next.',
+      '- Use the numbers below. Where the app has already worked something out, use its figure instead of recalculating.',
+      '- Say which assumptions you make. If something you need is missing, tell me what it is instead of guessing.',
+      ...(A.rules || []).map(r => '- ' + r),
+      ...(c.key.length ? ['- Names are replaced with codes, like "' + c.key[0][0] + '". Use the codes exactly as written, and don\'t ask for the real names.'] : []),
+      ...(opt.round && A.rounds ? ['- Amounts are rounded for privacy, so totals may be slightly off.'] : []),
+      '', 'MY DATA (a summary from ' + A.app + ')',
+      'Now: ' + now.toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric', year:'numeric'}) + ', ' + now.toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit'}),
+      ...out
+    ].join('\n');
+    return {text, on, key: c.key, changed: !!asked && question !== asked.replace(/\s+/g, ' ')};
+  }
+  // codes in an answer back to your own names
+  function decode(text, key){
+    const m = new Map((key || []).map(([code, real]) => [code, real])); if (!m.size) return text;
+    const alt = [...m.keys()].sort((a, b) => b.length - a.length).map(reE).join('|');
+    return text.replace(new RegExp('(?<![\\p{L}\\p{N}])(' + alt + ')(?![\\p{L}\\p{N}])', 'gu'), x => m.get(x) || x);
+  }
+  async function copy(txt, ta){
+    try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(txt); return true; } } catch(e) {}
+    try { ta.focus(); ta.select(); ta.setSelectionRange(0, txt.length); return document.execCommand('copy'); } catch(e) { return false; }
+  }
+
+  /* ---- the panel ---- */
+  const CHATS = [['Claude', 'https://claude.ai/new'], ['ChatGPT', 'https://chatgpt.com/'], ['Gemini', 'https://gemini.google.com/app']];
+  let dlg = null, hist = false, st = null, last = null;
+  const q1 = s => dlg.querySelector(s);
+  const defaults = () => new Set(A.sections.filter(s => s.on).map(s => s.id));
+  function say(t, bad){ const e = q1('#aqSay'); e.textContent = t; e.classList.toggle('bad', !!bad); }
+  function draw(){
+    last = build(st.q, st);
+    q1('#aqOut').value = last.text;
+    q1('#aqLen').textContent = last.text.length.toLocaleString('en-US') + ' characters';
+    const none = !last.on.length;
+    q1('#aqNone').hidden = !none;
+    q1('#aqNone').textContent = st.sections.size ? 'There’s nothing in the ticked sections yet, so the AI would only see your question.' : 'Nothing is ticked, so the AI would only see your question.';
+    q1('#aqSwap').hidden = !last.changed;
+    q1('#aqWhat').textContent = none ? 'no data' : A.sections.filter(s => last.on.includes(s.id)).map(s => s.label).join(', ');
+    dlg.querySelectorAll('[data-aqs]').forEach(b => b.checked = st.sections.has(b.dataset.aqs));
+    dlg.querySelectorAll('[data-aqe]').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.aqe === st.ex)));
+    const has = !!(last.key.length || store.key.length); q1('#aqBack').hidden = !has;
+  }
+  async function doCopy(){
+    if (!st.q.trim()) { say('Pick an example or type a question first.', true); q1('#aqQ').focus(); return false; }
+    if (last.key.length) { store.key = last.key; keep(); }
+    const ok = await copy(last.text, q1('#aqOut'));
+    say(ok ? 'Copied. Paste it into your AI chat.' : 'This browser blocked copying. Select the text above and copy it.', !ok);
+    return ok;
+  }
+  function open(){
+    if (dlg) return;
+    const ex = A.examples().filter(Boolean);
+    st = {q:'', ex:-1, sections:defaults(), hide:true, round:!!A.rounds};
+    dlg = document.createElement('dialog'); dlg.id = 'askAi'; dlg.setAttribute('aria-labelledby', 'aqT');
+    // every value below is a fixed label or goes through E(); data only ever goes in through .value and .textContent
+    dlg.innerHTML = `<div class="aqh"><h2 id="aqT">Ask AI about your data</h2><button type="button" class="aqx" id="aqX" aria-label="Close">✕</button></div>
+      <div class="aqb">
+        <p class="aqp">Pick a question or write your own, copy it, then paste it into any AI chat. The app adds a short summary with personal details left out. <b>It never sends anything itself.</b></p>
+        <div class="aql" id="aqEl">Try one of these</div>
+        <div class="aqe" role="group" aria-labelledby="aqEl">${ex.map((e, i) => `<button type="button" data-aqe="${i}" aria-pressed="false">${E(e.q)}</button>`).join('')}</div>
+        <label class="aql" for="aqQ">Your question</label>
+        <textarea id="aqQ" rows="3" placeholder="Tap an example, or type your own"></textarea>
+        <p class="aqn" id="aqSwap" hidden>Some details in your question were hidden. See the text below.</p>
+        <details class="aqd" id="aqOpt"><summary><b>What’s shared:</b> <span id="aqWhat"></span></summary>
+          <div class="aqs">${A.sections.map(s => `<label><input type="checkbox" data-aqs="${s.id}"><span>${E(s.label)}${s.hint ? `<small>${E(s.hint)}</small>` : ''}</span></label>`).join('')}</div>
+          <div class="aqs aqt">${A.codes ? `<label><input type="checkbox" id="aqHide" checked><span>Swap names for codes<small>${E(A.codes)}</small></span></label>` : ''}
+          ${A.rounds ? `<label><input type="checkbox" id="aqRound" checked><span>Round amounts<small>${E(A.rounds)}</small></span></label>` : ''}</div>
+          <label class="aql" for="aqW">Always hide these words</label>
+          <input type="text" id="aqW" autocomplete="off" placeholder="Names, employer, town… separated by commas">
+          <p class="aqm"><b>Never included:</b> ${E(A.never)}</p></details>
+        <div class="aqr"><label class="aql" for="aqOut">Exactly what gets copied</label><span class="aqm" id="aqLen"></span></div>
+        <textarea id="aqOut" rows="9" readonly></textarea>
+        <p class="aqn" id="aqNone" hidden></p>
+        <p class="aqm">Read it before you paste. The app can’t spot every personal detail you typed yourself, and the AI company can see what you paste.</p>
+        <details class="aqd" id="aqBack" hidden><summary><b>Got an answer?</b> Put the real names back in</summary>
+          <textarea id="aqIn" rows="4" aria-label="The AI’s answer" placeholder="Paste the AI’s answer here. It stays on this device."></textarea>
+          <div id="aqDec" class="aqdec" hidden></div></details>
+      </div>
+      <div class="aqf"><p id="aqSay" role="status" aria-live="polite"></p>
+        <button type="button" class="aqc" id="aqCopy">Copy</button>
+        <div class="aqo"><span>Copy and open</span>${CHATS.map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener noreferrer" data-aqo>${n}</a>`).join('')}</div></div>`;
+    document.body.appendChild(dlg);
+    dlg.querySelectorAll('[data-aqe]').forEach(b => b.onclick = () => { const e = ex[+b.dataset.aqe]; st.ex = +b.dataset.aqe; st.q = e.q; st.sections = new Set(e.use); q1('#aqQ').value = e.q; say(''); draw(); });
+    q1('#aqQ').oninput = e => { st.q = e.target.value; st.ex = -1; say(''); draw(); };
+    dlg.querySelectorAll('[data-aqs]').forEach(b => b.onchange = () => { b.checked ? st.sections.add(b.dataset.aqs) : st.sections.delete(b.dataset.aqs); draw(); });
+    if (q1('#aqHide')) q1('#aqHide').onchange = e => { st.hide = e.target.checked; draw(); };
+    if (q1('#aqRound')) q1('#aqRound').onchange = e => { st.round = e.target.checked; draw(); };
+    q1('#aqW').value = store.words; q1('#aqW').oninput = e => { store.words = e.target.value; keep(); draw(); };
+    q1('#aqIn').oninput = e => { const o = q1('#aqDec'), v = e.target.value; o.hidden = !v.trim(); o.textContent = decode(v, last.key.concat(store.key.filter(k => !last.key.some(x => x[0] === k[0])))); };
+    q1('#aqCopy').onclick = doCopy;
+    dlg.querySelectorAll('[data-aqo]').forEach(a => a.onclick = e => { if (!st.q.trim()) { e.preventDefault(); doCopy(); return; } doCopy(); });
+    q1('#aqX').onclick = () => close();
+    dlg.addEventListener('cancel', e => { e.preventDefault(); close(); });
+    dlg.addEventListener('mousedown', e => { if (e.target === dlg) close(); });
+    dlg.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); close(); } });   // the app's own shortcuts stay quiet
+    if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', '');
+    document.documentElement.classList.add('aqlock');
+    try { history.pushState({askAi:1}, ''); hist = true; } catch(e) { hist = false; }          // the phone's Back button closes the panel
+    draw(); q1('#aqX').focus({preventScroll:true}); q1('.aqb').scrollTop = 0;
+  }
+  function close(fromBack){
+    if (!dlg) return;
+    const d = dlg; dlg = null; document.documentElement.classList.remove('aqlock');
+    try { d.close(); } catch(e) {} d.remove();
+    if (hist && fromBack !== true) { hist = false; try { history.back(); } catch(e) {} }
+    hist = false;
+  }
+  window.addEventListener('popstate', () => { if (dlg) close(true); });
+  document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-askai]'); if (b) { e.preventDefault(); open(); } });
+  return {open, close, build, decode, clean, plain, sections: A.sections, examples: A.examples};
+})();
+/* ==== ASK AI: end ==== */
 </script>
 </body>
 </html>
