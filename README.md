@@ -72,7 +72,7 @@ Backloggd has no export of its own, so a free, open-source browser extension add
 
 ![Play log calendar: covers on the days you played, tagged RETRO for retro handheld (Cocoon) and STEAM for Steam](docs/screenshots/calendar.png)
 
-<sub>Screenshots from a real library, in Dark.</sub>
+<sub>Screenshots in Dark. The Library shot uses made-up games; the others are from a real library.</sub>
 
 ## Getting started
 
